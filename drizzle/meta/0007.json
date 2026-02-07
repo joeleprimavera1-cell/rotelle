@@ -1,0 +1,10 @@
+{
+  "versions": [
+    {
+      "version": "0007",
+      "timestamp": 1738925100000,
+      "name": "feedbacks"
+    }
+  ],
+  "dialect": "postgresql"
+}

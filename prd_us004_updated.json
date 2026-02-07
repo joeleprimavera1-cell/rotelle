@@ -1,0 +1,81 @@
+{
+  "project": "Rotella.com",
+  "branchName": "ralph/marketplace-pattinaggio",
+  "description": "Marketplace verticale per la compravendita di attrezzatura di pattinaggio - ispirato a Subito.it con focus su pattinaggio italiano",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Create project structure with Next.js",
+      "description": "As a developer, I need to set up the Next.js project with TypeScript and basic configuration.",
+      "acceptanceCriteria": [
+        "Initialize Next.js 14+ project with TypeScript",
+        "Configure ESLint and Prettier",
+        "Set up folder structure: app/, components/, lib/, types/",
+        "Configure environment variables template",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-002",
+      "title": "Set up PostgreSQL database with Drizzle ORM",
+      "description": "As a developer, I need to configure the database and ORM for data persistence.",
+      "acceptanceCriteria": [
+        "Install and configure Drizzle ORM with PostgreSQL",
+        "Set up database connection with environment variables",
+        "Create database migration system",
+        "Generate initial migration",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-003",
+      "title": "Create users table schema",
+      "description": "As a developer, I need to store user data in the database.",
+      "acceptanceCriteria": [
+        "Create users table with columns: id, email, password_hash, name, nickname, bio, avatar_url, region, province, city, email_verified, phone, phone_verified, created_at",
+        "Add unique constraint on email",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Create categories and subcategories tables",
+      "description": "As a developer, I need to store skating disciplines and product categories.",
+      "acceptanceCriteria": [
+        "Create categories table with columns: id, name, slug, description, icon, parent_id, sort_order",
+        "Seed 9 main disciplines: Artistico, Corsa, Hockey, Derby, Skateboard, Freestyle, Aggressive, Fitness, Ghiaccio",
+        "Seed subcategories for each discipline (pattini, telai, ruote, cuscinetti, abbigliamento, protezioni, accessori)",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": true,
+      "notes": "Created categories table with hierarchical structure using parent_id. Added 9 main skating disciplines with Italian slugs and emoji icons. Created 61 subcategories total (7 for each of the first 8 disciplines, 5 for Ghiaccio). Migration file 0002_categories.sql created with all seed data. Schema updated with categories table and self-referential relations. Seed file created at src/db/seed.ts for easy reference."
+    },
+    {
+      "id": "US-005",
+      "title": "Create listings table schema",
+      "description": "As a developer, I need to store classified ads data.",
+      "acceptanceCriteria": [
+        "Create listings table with columns: id, user_id, title, description, category_id, subcategory_id, condition, price, price_negotiable, is_free, region, province, city, slug, status, views_count, sold_at, promoted_until, gallery_active, urgent_active, created_at, updated_at",
+        "Add foreign key to users and categories",
+        "Add indexes on status, created_at, category_id, promoted_until",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}

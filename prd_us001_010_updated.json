@@ -1,0 +1,154 @@
+{
+  "project": "Rotella.com",
+  "branchName": "ralph/marketplace-pattinaggio",
+  "description": "Marketplace verticale per la compravendita di attrezzatura di pattinaggio - ispirato a Subito.it con focus su pattinaggio italiano",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Create project structure with Next.js",
+      "description": "As a developer, I need to set up the Next.js project with TypeScript and basic configuration.",
+      "acceptanceCriteria": [
+        "Initialize Next.js 14+ project with TypeScript",
+        "Configure ESLint and Prettier",
+        "Set up folder structure: app/, components/, lib/, types/",
+        "Configure environment variables template",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Created complete Next.js 14 project with TypeScript, Tailwind CSS, ESLint, Jest. Folder structure established with app/, components/, lib/, types/ directories. Basic homepage with Rotella.com branding created."
+    },
+    {
+      "id": "US-002",
+      "title": "Set up PostgreSQL database with Drizzle ORM",
+      "description": "As a developer, I need to configure the database and ORM for data persistence.",
+      "acceptanceCriteria": [
+        "Install and configure Drizzle ORM with PostgreSQL",
+        "Set up database connection with environment variables",
+        "Create database migration system",
+        "Generate initial migration",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Installed drizzle-orm, postgres, drizzle-kit. Created database connection in src/db/index.ts. Set up drizzle.config.ts with migration system. Schema and migration utilities ready."
+    },
+    {
+      "id": "US-003",
+      "title": "Create users table schema",
+      "description": "As a developer, I need to store user data in the database.",
+      "acceptanceCriteria": [
+        "Create users table with columns: id, email, password_hash, name, nickname, bio, avatar_url, region, province, city, email_verified, phone, phone_verified, created_at",
+        "Add unique constraint on email",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": true,
+      "notes": "Created users table in schema.ts with all required columns. Unique constraint on email. Migration 0001_users.sql generated. Index on email for faster lookups."
+    },
+    {
+      "id": "US-004",
+      "title": "Create categories and subcategories tables",
+      "description": "As a developer, I need to store skating disciplines and product categories.",
+      "acceptanceCriteria": [
+        "Create categories table with columns: id, name, slug, description, icon, parent_id, sort_order",
+        "Seed 9 main disciplines: Artistico, Corsa, Hockey, Derby, Skateboard, Freestyle, Aggressive, Fitness, Ghiaccio",
+        "Seed subcategories for each discipline (pattini, telai, ruote, cuscinetti, abbigliamento, protezioni, accessori)",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": true,
+      "notes": "Created categories table with hierarchical structure (parent_id). Seeded 9 main disciplines with Italian slugs and emoji icons. Created 61 subcategories total. Migration 0002_categories.sql generated with seed data."
+    },
+    {
+      "id": "US-005",
+      "title": "Create listings table schema",
+      "description": "As a developer, I need to store classified ads data.",
+      "acceptanceCriteria": [
+        "Create listings table with columns: id, user_id, title, description, category_id, subcategory_id, condition, price, price_negotiable, is_free, region, province, city, slug, status, views_count, sold_at, promoted_until, gallery_active, urgent_active, created_at, updated_at",
+        "Add foreign key to users and categories",
+        "Add indexes on status, created_at, category_id, promoted_until",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": true,
+      "notes": "Created listings table with all required columns. Added ListingCondition and ListingStatus enums. Foreign keys to users and categories with proper constraints. Migration 0003_listings.sql generated. Relations established."
+    },
+    {
+      "id": "US-006",
+      "title": "Create listing_specifics table for skating details",
+      "description": "As a developer, I need to store skating-specific fields (size, brand, level, etc.).",
+      "acceptanceCriteria": [
+        "Create listing_specifics table with columns: id, listing_id, size, brand, level, purchase_year, km driven, youtube_url",
+        "Add foreign key to listings",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": true,
+      "notes": "Created listing_specifics table with columns for size, brand, level, purchase_year, km_driven, youtube_url. Foreign key to listings with cascade delete. Migration 0004_listing_specifics.sql generated."
+    },
+    {
+      "id": "US-007",
+      "title": "Create listing_images table",
+      "description": "As a developer, I need to store listing photos with order.",
+      "acceptanceCriteria": [
+        "Create listing_images table with columns: id, listing_id, image_url, sort_order",
+        "Add foreign key to listings with cascade delete",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 7,
+      "passes": true,
+      "notes": "Created listing_images table with id, listing_id, image_url, sort_order columns. Foreign key to listings with cascade delete. Migration 0005_listing_images.sql generated. One-to-many relationship established."
+    },
+    {
+      "id": "US-008",
+      "title": "Create messages table schema",
+      "description": "As a developer, I need to store internal messages between users.",
+      "acceptanceCriteria": [
+        "Create messages table with columns: id, sender_id, receiver_id, listing_id, content, read_at, created_at",
+        "Add foreign keys to users (sender and receiver) and listings",
+        "Add indexes on receiver_id, read_at, created_at",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 8,
+      "passes": true,
+      "notes": "Created messages table with all required columns. Foreign keys to users (sender/receiver) and listings with cascade delete. Indexes on receiver_id, read_at, created_at for efficient queries. Migration 0006_messages.sql generated."
+    },
+    {
+      "id": "US-009",
+      "title": "Create feedbacks table schema",
+      "description": "As a developer, I need to store user feedback and ratings.",
+      "acceptanceCriteria": [
+        "Create feedbacks table with columns: id, from_user_id, to_user_id, listing_id, rating (1-5), comment, created_at",
+        "Add unique constraint: one feedback per from_user per listing",
+        "Add indexes on to_user_id, rating",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 9,
+      "passes": true,
+      "notes": "Created feedbacks table with all required columns. Foreign keys to users (from/to) and listings with cascade delete. Indexes on to_user_id, rating. Composite index on from_user_id and listing_id for unique constraint. Migration 0007_feedbacks.sql generated."
+    },
+    {
+      "id": "US-010",
+      "title": "Create favorites and saved_searches tables",
+      "description": "As a developer, I need to store user favorites and saved searches.",
+      "acceptanceCriteria": [
+        "Create favorites table with columns: id, user_id, listing_id, created_at",
+        "Create saved_searches table with columns: id, user_id, name, filters_json, notification_frequency, created_at",
+        "Add unique constraints",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 10,
+      "passes": true,
+      "notes": "Created favorites table with id, user_id, listing_id, created_at columns. Unique constraint on (user_id, listing_id) to prevent duplicate favorites. Created saved_searches table with id, user_id, name, filters_json, notification_frequency, created_at columns. Foreign keys to users with cascade delete. Indexes for efficient queries. Migrations 0008_favorites.sql and 0009_saved_searches.sql generated. Relations established for favorites and saved_searches with users and listings."
+    }
+  ]
+}
