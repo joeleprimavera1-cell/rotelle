@@ -1,0 +1,9 @@
+{
+  "id": "0001",
+  "name": "users",
+  "statements": [
+    "CREATE TABLE IF NOT EXISTS \"users\" (\n\t\"id\" text PRIMARY KEY NOT NULL,\n\t\"email\" text NOT NULL UNIQUE,\n\t\"password_hash\" text NOT NULL,\n\t\"name\" text NOT NULL,\n\t\"nickname\" text,\n\t\"bio\" text,\n\t\"avatar_url\" text,\n\t\"region\" text,\n\t\"province\" text,\n\t\"city\" text,\n\t\"email_verified\" boolean DEFAULT false NOT NULL,\n\t\"phone\" text,\n\t\"phone_verified\" boolean DEFAULT false NOT NULL,\n\t\"created_at\" timestamp DEFAULT now() NOT NULL\n);",
+    "CREATE INDEX IF NOT EXISTS \"users_email_idx\" ON \"users\" (\"email\");"
+  ],
+  "checksum": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

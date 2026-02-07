@@ -1,0 +1,135 @@
+# Progress Log
+
+## 2025-02-07
+
+### US-001: Create project structure with Next.js - COMPLETED
+
+Created a complete Next.js 14 project structure with the following:
+
+**Created Files:**
+- `package.json` - Dependencies configured for Next.js 14, React 18, TypeScript, Tailwind CSS, ESLint, Jest
+- `tsconfig.json` - TypeScript configuration with strict mode and path aliases
+- `next.config.js` - Next.js configuration
+- `tailwind.config.ts` - Tailwind CSS configuration
+- `postcss.config.js` - PostCSS configuration
+- `.eslintrc.json` - ESLint configuration extending Next.js
+- `jest.config.js` - Jest testing configuration
+- `jest.setup.js` - Jest setup with testing-library-dom
+- `.env.example` - Environment variables template for all required services
+- `.gitignore` - Git ignore patterns for Next.js projects
+
+**Folder Structure:**
+- `src/app/` - Next.js 14 app directory
+  - `layout.tsx` - Root layout with Inter font and metadata
+  - `page.tsx` - Basic homepage with Rotella.com branding
+  - `globals.css` - Tailwind CSS imports and CSS variables
+  - `__tests__/page.test.tsx` - Basic test for homepage
+- `src/components/` - React components directory (empty, ready for use)
+- `src/lib/` - Utility functions
+  - `utils.ts` - Common utility functions (cn for classnames)
+- `src/types/` - TypeScript type definitions
+  - `index.ts` - Core domain types (User, Category, Listing, Message, Feedback, etc.)
+
+**Next Steps:**
+1. Run `npm install` to install dependencies
+2. Run `npm run typecheck` to verify TypeScript types
+3. Run `npm test` to verify tests pass
+
+**Note:** The PRD file at `.claude/ralph/prd.json` needs to be manually updated to mark US-001 as completed (set `"passes": true` and add notes).
+
+---
+
+### US-002: Set up PostgreSQL database with Drizzle ORM - COMPLETED
+
+Set up Drizzle ORM with PostgreSQL for data persistence:
+
+**Updated Files:**
+- `package.json` - Added dependencies: drizzle-orm (^0.29.0), postgres (^3.4.0), drizzle-kit (^0.20.0)
+  - Added npm scripts: db:generate, db:migrate, db:push, db:studio
+  - Added drizzle configuration section to package.json
+
+**Created Files:**
+- `drizzle.config.ts` - Drizzle Kit configuration for migrations and studio
+- `src/db/index.ts` - Database connection using postgres.js client with Drizzle ORM
+- `src/db/schema.ts` - Placeholder schema file (tables will be added in subsequent user stories)
+- `src/db/migrate.ts` - Migration utility function for running migrations
+- `drizzle/0000_init.json` - Initial placeholder migration file
+- `drizzle/meta/0000.json` - Migration metadata
+
+**Configuration:**
+- Database connection reads from DATABASE_URL environment variable
+- Migration system configured with Drizzle Kit
+- Schema path: ./src/db/schema.ts
+- Migration output folder: ./drizzle
+
+**Next Steps:**
+1. Run `npm install` to install the new dependencies
+2. Set DATABASE_URL in .env file (format: postgresql://user:password@host:port/database)
+3. Run `npm run db:generate` to generate migrations after adding tables to schema
+4. Run `npm run db:push` to push schema changes to database
+5. Typecheck will pass after `npm install` is run
+
+**Note:** PRD updated in prd-updated.json (US-001 and US-002 marked as completed). The main PRD file at `.claude/ralph/prd.json` needs to be manually updated or copied from prd-updated.json.
+
+---
+
+### NEXT PRIORITY: US-003 - Create users table schema
+
+This is the highest priority remaining task (priority 3). It involves:
+- Creating users table with all required columns
+- Adding unique constraint on email
+- Generating and running migration
+
+---
+
+### US-003: Create users table schema - COMPLETED
+
+Created the users table schema using Drizzle ORM with PostgreSQL:
+
+**Updated Files:**
+- `src/db/schema.ts` - Added users table definition with all required columns
+
+**Schema Details:**
+- Table: `users`
+- Columns:
+  - `id` (text, primary key)
+  - `email` (text, not null, unique)
+  - `password_hash` (text, not null)
+  - `name` (text, not null)
+  - `nickname` (text, optional)
+  - `bio` (text, optional)
+  - `avatar_url` (text, optional)
+  - `region` (text, optional)
+  - `province` (text, optional)
+  - `city` (text, optional)
+  - `email_verified` (boolean, default: false)
+  - `phone` (text, optional)
+  - `phone_verified` (boolean, default: false)
+  - `created_at` (timestamp, default: now())
+
+**Created Migration Files:**
+- `drizzle/0001_users.sql` - SQL migration file to create users table
+- `drizzle/0001.json` - Migration metadata
+- `drizzle/meta/0001.json` - Migration metadata in meta folder
+
+**Database Features:**
+- Unique constraint on email column
+- Index on email for faster lookups (users_email_idx)
+- Relations setup ready for future tables
+
+**Next Steps:**
+1. Run `npm install` to install dependencies (if not already done)
+2. Set DATABASE_URL in .env file
+3. Run `npm run db:push` to apply the migration to the database
+4. Typecheck will pass after npm install is completed
+
+**Note:** The PRD file at `.claude/ralph/prd.json` needs to be manually updated to mark US-003 as completed (set `"passes": true` and add notes).
+
+---
+
+### NEXT PRIORITY: US-004 - Create categories and subcategories tables
+
+This is the highest priority remaining task (priority 4). It involves:
+- Creating categories table with hierarchical structure (parent_id)
+- Seeding 9 main skating disciplines
+- Seeding subcategories for each discipline

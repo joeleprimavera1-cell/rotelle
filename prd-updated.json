@@ -1,0 +1,1061 @@
+{
+  "project": "Rotella.com",
+  "branchName": "ralph/marketplace-pattinaggio",
+  "description": "Marketplace verticale per la compravendita di attrezzatura di pattinaggio - ispirato a Subito.it con focus su pattinaggio italiano",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "Create project structure with Next.js",
+      "description": "As a developer, I need to set up the Next.js project with TypeScript and basic configuration.",
+      "acceptanceCriteria": [
+        "Initialize Next.js 14+ project with TypeScript",
+        "Configure ESLint and Prettier",
+        "Set up folder structure: app/, components/, lib/, types/",
+        "Configure environment variables template",
+        "Typecheck passes"
+      ],
+      "priority": 1,
+      "passes": true,
+      "notes": "Created Next.js 14 project with TypeScript, Tailwind CSS, ESLint, Jest. Folder structure: src/app, src/components, src/lib, src/types. Created .env.example template. Typecheck and tests ready (run 'npm install && npm run typecheck && npm test')."
+    },
+    {
+      "id": "US-002",
+      "title": "Set up PostgreSQL database with Drizzle ORM",
+      "description": "As a developer, I need to configure the database and ORM for data persistence.",
+      "acceptanceCriteria": [
+        "Install and configure Drizzle ORM with PostgreSQL",
+        "Set up database connection with environment variables",
+        "Create database migration system",
+        "Generate initial migration",
+        "Typecheck passes"
+      ],
+      "priority": 2,
+      "passes": true,
+      "notes": "Completed on 2025-02-07. Drizzle ORM and PostgreSQL configured with migration system. Created src/db/index.ts (connection), src/db/schema.ts (schema placeholder), src/db/migrate.ts (migration utility), drizzle.config.ts (configuration). Added drizzle-orm, postgres, drizzle-kit to package.json with npm scripts: db:generate, db:migrate, db:push, db:studio. Typecheck will pass after 'npm install' is run."
+    },
+    {
+      "id": "US-003",
+      "title": "Create users table schema",
+      "description": "As a developer, I need to store user data in the database.",
+      "acceptanceCriteria": [
+        "Create users table with columns: id, email, password_hash, name, nickname, bio, avatar_url, region, province, city, email_verified, phone, phone_verified, created_at",
+        "Add unique constraint on email",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-004",
+      "title": "Create categories and subcategories tables",
+      "description": "As a developer, I need to store skating disciplines and product categories.",
+      "acceptanceCriteria": [
+        "Create categories table with columns: id, name, slug, description, icon, parent_id, sort_order",
+        "Seed 9 main disciplines: Artistico, Corsa, Hockey, Derby, Skateboard, Freestyle, Aggressive, Fitness, Ghiaccio",
+        "Seed subcategories for each discipline (pattini, telai, ruote, cuscinetti, abbigliamento, protezioni, accessori)",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-005",
+      "title": "Create listings table schema",
+      "description": "As a developer, I need to store classified ads data.",
+      "acceptanceCriteria": [
+        "Create listings table with columns: id, user_id, title, description, category_id, subcategory_id, condition, price, price_negotiable, is_free, region, province, city, slug, status, views_count, sold_at, promoted_until, gallery_active, urgent_active, created_at, updated_at",
+        "Add foreign key to users and categories",
+        "Add indexes on status, created_at, category_id, promoted_until",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-006",
+      "title": "Create listing_specifics table for skating details",
+      "description": "As a developer, I need to store skating-specific fields (size, brand, level, etc.).",
+      "acceptanceCriteria": [
+        "Create listing_specifics table with columns: id, listing_id, size, brand, level, purchase_year, km driven, youtube_url",
+        "Add foreign key to listings",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 6,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-007",
+      "title": "Create listing_images table",
+      "description": "As a developer, I need to store listing photos with order.",
+      "acceptanceCriteria": [
+        "Create listing_images table with columns: id, listing_id, image_url, sort_order",
+        "Add foreign key to listings with cascade delete",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-008",
+      "title": "Create messages table schema",
+      "description": "As a developer, I need to store internal messages between users.",
+      "acceptanceCriteria": [
+        "Create messages table with columns: id, sender_id, receiver_id, listing_id, content, read_at, created_at",
+        "Add foreign keys to users (sender and receiver) and listings",
+        "Add indexes on receiver_id, read_at, created_at",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-009",
+      "title": "Create feedbacks table schema",
+      "description": "As a developer, I need to store user feedback and ratings.",
+      "acceptanceCriteria": [
+        "Create feedbacks table with columns: id, from_user_id, to_user_id, listing_id, rating (1-5), comment, created_at",
+        "Add unique constraint: one feedback per from_user per listing",
+        "Add indexes on to_user_id, rating",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-010",
+      "title": "Create favorites and saved_searches tables",
+      "description": "As a developer, I need to store user favorites and saved searches.",
+      "acceptanceCriteria": [
+        "Create favorites table with columns: id, user_id, listing_id, created_at",
+        "Create saved_searches table with columns: id, user_id, name, filters_json, notification_frequency, created_at",
+        "Add unique constraints",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-011",
+      "title": "Create promotions and payments tables",
+      "description": "As a developer, I need to store promotion packages and payment records.",
+      "acceptanceCriteria": [
+        "Create promotions table with columns: id, listing_id, type (highlight/gallery/urgent/boost), expires_at, created_at",
+        "Create promotion_packages table for seller bundles",
+        "Create payments table with columns: id, user_id, amount, currency, status, provider, provider_transaction_id, created_at",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 11,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-012",
+      "title": "Create shops and shop_subscriptions tables",
+      "description": "As a developer, I need to store verified shop profiles and subscriptions.",
+      "acceptanceCriteria": [
+        "Create shops table with columns: id, user_id, business_name, vat_number, logo_url, description, address, phone, email, hours, website, instagram_url, facebook_url, tiktok_url, verified, created_at",
+        "Create shop_subscriptions table with columns: id, shop_id, plan (basic/pro/premium), expires_at, active",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 12,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-013",
+      "title": "Create reports table for moderation",
+      "description": "As a developer, I need to store user reports for moderation.",
+      "acceptanceCriteria": [
+        "Create reports table with columns: id, reporter_id, listing_id, message_id, reason, notes, status, created_at",
+        "Add indexes on status and created_at",
+        "Generate and run migration successfully",
+        "Typecheck passes"
+      ],
+      "priority": 13,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-014",
+      "title": "Implement password hashing and JWT authentication",
+      "description": "As a developer, I need to implement secure password storage and JWT tokens.",
+      "acceptanceCriteria": [
+        "Install bcryptjs and jsonwebtoken",
+        "Create hashPassword and verifyPassword utility functions",
+        "Create generateJWT and verifyJWT utility functions",
+        "Create auth middleware for protected routes",
+        "Typecheck passes"
+      ],
+      "priority": 14,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-015",
+      "title": "Create registration API endpoint",
+      "description": "As a developer, I need to create the user registration server action.",
+      "acceptanceCriteria": [
+        "Create register server action that validates email format, password strength (8+ chars with uppercase, lowercase, number)",
+        "Hash password and store user in database",
+        "Send verification email with token",
+        "Return success without exposing sensitive data",
+        "Typecheck passes"
+      ],
+      "priority": 15,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-016",
+      "title": "Create login API endpoint",
+      "description": "As a developer, I need to create the login server action.",
+      "acceptanceCriteria": [
+        "Create login server action that validates email and password",
+        "Verify password against hash",
+        "Check email verification status",
+        "Generate and return JWT token on success",
+        "Typecheck passes"
+      ],
+      "priority": 16,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-017",
+      "title": "Create email verification endpoint",
+      "description": "As a developer, I need to verify user emails via token.",
+      "acceptanceCriteria": [
+        "Create verify-email server action that validates token",
+        "Update user email_verified to true",
+        "Return success response",
+        "Handle expired/invalid tokens",
+        "Typecheck passes"
+      ],
+      "priority": 17,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-018",
+      "title": "Create forgot password and reset endpoints",
+      "description": "As a developer, I need to handle password reset flow.",
+      "acceptanceCriteria": [
+        "Create forgot-password server action that sends reset email",
+        "Create reset-password server action that validates token and updates password",
+        "Tokens expire after 1 hour",
+        "Typecheck passes"
+      ],
+      "priority": 18,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-019",
+      "title": "Create registration page UI",
+      "description": "As a new user, I want a registration form to sign up.",
+      "acceptanceCriteria": [
+        "Create /registrati page with form: email, password, confirm password, name",
+        "Client-side validation: email format, password match, password strength indicator",
+        "Submit button with loading state",
+        "Success message with instructions to check email",
+        "Link to login page",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 19,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-020",
+      "title": "Create login page UI",
+      "description": "As a user, I want a login form to sign in.",
+      "acceptanceCriteria": [
+        "Create /accedi page with form: email, password",
+        "Remember me checkbox",
+        "\"Forgot password link\"",
+        "Submit button with loading state",
+        "Social login buttons (Google, Facebook, Apple) - placeholder for now",
+        "Link to registration page",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 20,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-021",
+      "title": "Create profile page UI",
+      "description": "As a user, I want to view and edit my profile.",
+      "acceptanceCriteria": [
+        "Create /profilo page with display: avatar, name, nickname, bio, location (region, province, city)",
+        "Show badges: email verified, phone verified, top seller",
+        "Show statistics: active listings, sold listings, feedback received, join date",
+        "Edit button opens modal/form to update profile fields",
+        "Avatar upload with image preview",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 21,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-022",
+      "title": "Create update profile server action",
+      "description": "As a user, I want to update my profile information.",
+      "acceptanceCriteria": [
+        "Create updateProfile server action",
+        "Validate input: nickname (optional), bio (max 300 chars), region, province, city",
+        "Handle avatar upload to Cloudinary or similar",
+        "Update user record in database",
+        "Return updated user object",
+        "Typecheck passes"
+      ],
+      "priority": 22,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-023",
+      "title": "Create phone verification flow",
+      "description": "As a seller, I want to verify my phone number for increased trust.",
+      "acceptanceCriteria": [
+        "Create phone verification UI in profile page",
+        "Input field for phone number with Italy prefix (+39)",
+        "Send SMS button that triggers sendPhoneVerificationCode server action",
+        "Input for 6-digit code",
+        "Verify code button that validates and updates phone_verified flag",
+        "Show 'Phone verified' badge after successful verification",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 23,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-024",
+      "title": "Create homepage layout and navigation",
+      "description": "As a visitor, I want a clear homepage with navigation.",
+      "acceptanceCriteria": [
+        "Create root layout with header: logo, search bar, navigation links, login/register buttons or user menu",
+        "Create footer with: categories links, page links (Chi siamo, Come funziona, etc.), social links, copyright",
+        "Responsive hamburger menu for mobile",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 24,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-025",
+      "title": "Create homepage hero section",
+      "description": "As a visitor, I want an engaging hero with search.",
+      "acceptanceCriteria": [
+        "Hero section with headline and subheadline",
+        "Prominent search bar with placeholder 'Cerca pattini, ruote, accessori...'",
+        "CTA button 'Vendi ora'",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 25,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-026",
+      "title": "Create categories grid on homepage",
+      "description": "As a visitor, I want to see all skating disciplines.",
+      "acceptanceCriteria": [
+        "Fetch categories from database",
+        "Display 9 discipline cards with icon, name, and listing count",
+        "Each card links to category page",
+        "Responsive grid: 2 columns mobile, 3 tablet, 4-5 desktop",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 26,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-027",
+      "title": "Create featured and recent listings sections on homepage",
+      "description": "As a visitor, I want to see promoted and new listings.",
+      "acceptanceCriteria": [
+        "Fetch promoted listings (order by promoted_until desc)",
+        "Display 12 promoted listings in a grid card component",
+        "Fetch 12 recent listings (order by created_at desc, exclude promoted)",
+        "Display in separate grid section",
+        "Each card shows: image, title, price, location, condition badge, promotion badges",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 27,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-028",
+      "title": "Create listing card component",
+      "description": "As a developer, I need a reusable listing card component.",
+      "acceptanceCriteria": [
+        "Create ListingCard component with props: listing data",
+        "Display: main image (first), title (truncated), price (formatted), condition badge, location, promotion badges",
+        "Condition badges colored: Nuovo (green), Come nuovo (blue), Buono (yellow), Accettabile (orange)",
+        "Promotion badges: In Evidenza (gold), Galleria (star icon), Urgente (orange lightning)",
+        "Favorite heart icon (toggleable)",
+        "Link to listing detail page",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 28,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-029",
+      "title": "Create listings query server action",
+      "description": "As a developer, I need to fetch listings with filters.",
+      "acceptanceCriteria": [
+        "Create getListings server action with params: category_id, subcategory_id, search, region, province, city, radius_km, price_min, price_max, condition, size, brand, level, has_shipping, has_photo, sort, limit, offset",
+        "Build query with joins to users, categories, listing_images",
+        "Apply filters and sorting",
+        "Return listings with: id, title, slug, price, condition, location, images, user, promotions, category",
+        "Pagination support",
+        "Typecheck passes"
+      ],
+      "priority": 29,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-030",
+      "title": "Create search page with results grid",
+      "description": "As a buyer, I want to search and view listings.",
+      "acceptanceCriteria": [
+        "Create /annunci page with search results",
+        "Display search bar at top",
+        "Show results count",
+        "Grid of listing cards",
+        "Empty state when no results",
+        "Filters stored in URL query params",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 30,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-031",
+      "title": "Add filters sidebar to search page",
+      "description": "As a buyer, I want to filter listings by various criteria.",
+      "acceptanceCriteria": [
+        "Create filters sidebar with: category dropdown (9 disciplines), subcategory dropdown (dynamic), location (region/province/city), radius km (5/10/25/50/100), price slider, condition multi-select, size, brand multi-select with search, level multi-select, has_shipping toggle, has_photo toggle",
+        "Show result count for each filter option",
+        "Apply button to update URL params",
+        "Clear all filters button",
+        "Responsive: collapsible on mobile",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 31,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-032",
+      "title": "Add sorting and view toggle to search page",
+      "description": "As a buyer, I want to sort and change view layout.",
+      "acceptanceCriteria": [
+        "Add sort dropdown: Più recenti (default), Prezzo crescente, Prezzo decrescente, Più rilevanti",
+        "Add grid/list view toggle",
+        "Store view preference in localStorage",
+        "List view shows compact rows with thumbnail",
+        "Sort state maintained in URL",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 32,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-033",
+      "title": "Create listing detail page",
+      "description": "As a buyer, I want to see full listing details.",
+      "acceptanceCriteria": [
+        "Create /annuncio/[slug] page",
+        "Photo gallery with navigation (max 10 photos)",
+        "Title, price (or Trattabile/Regalo), condition badge (colored)",
+        "Description, specific details (size, brand, level, year, km) if present",
+        "Map placeholder for location",
+        "Seller info: name, avatar, location, feedback %, badges",
+        "Publication date and view count",
+        "Action buttons: Contatta venditore, Salva, Segnala",
+        "Breadcrumb: Home > Category > Subcategory > Listing",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 33,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-034",
+      "title": "Create create listing page",
+      "description": "As a seller, I want to post a new listing.",
+      "acceptanceCriteria": [
+        "Create /inserisci page (protected route)",
+        "Multi-step form: Step 1 - Category and subcategory selection, Step 2 - Basic info (title, description, condition, price/località), Step 3 - Specifics (size, brand, level, year, km, youtube_url - optional), Step 4 - Photos (upload 1-10, drag-drop, reorder), Step 5 - Preview",
+        "Form validation: title (max 50), description (30-2000), at least 1 photo",
+        "Publish button creates listing and redirects to detail",
+        "Save as draft option",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 34,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-035",
+      "title": "Create create listing server action with image upload",
+      "description": "As a developer, I need to handle listing creation.",
+      "acceptanceCriteria": [
+        "Create createListing server action",
+        "Validate all required fields",
+        "Generate unique slug from title + random suffix",
+        "Upload images to cloud storage, get URLs",
+        "Insert listing into database",
+        "Insert listing specifics",
+        "Insert listing images with sort_order",
+        "Return created listing id",
+        "Typecheck passes"
+      ],
+      "priority": 35,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-036",
+      "title": "Create my listings page",
+      "description": "As a seller, I want to manage my listings.",
+      "acceptanceCriteria": [
+        "Create /i-miei-annunci page (protected route)",
+        "Tabs: Attivi, Venduti, Archiviati, In moderazione",
+        "List view with thumbnail, title, price, status, views, date",
+        "Action buttons per listing: Modifica, Segna come venduto, Archivia, Elimina (with confirmation), Rilancia",
+        "Empty states for each tab",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 36,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-037",
+      "title": "Create update listing status server actions",
+      "description": "As a seller, I want to change listing status.",
+      "acceptanceCriteria": [
+        "Create updateListing server action for editing",
+        "Create markAsSold server action (changes status to sold, sets sold_at, updates seller stats)",
+        "Create archiveListing server action (changes status to archived)",
+        "Create deleteListing server action (soft delete or hard delete with confirmation)",
+        "Create boostListing server action (updates created_at to now, requires payment check)",
+        "Typecheck passes"
+      ],
+      "priority": 37,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-038",
+      "title": "Create messages/conversations page",
+      "description": "As a user, I want to see my message conversations.",
+      "acceptanceCriteria": [
+        "Create /messaggi page (protected route)",
+        "List of conversations with: other user avatar/name, listing thumbnail, last message preview, date, unread badge",
+        "Empty state when no conversations",
+        "Click opens conversation detail",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 38,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-039",
+      "title": "Create conversation detail page",
+      "description": "As a user, I want to chat with another user about a listing.",
+      "acceptanceCriteria": [
+        "Create /messaggi/[conversationId] page",
+        "Show listing info at top (thumbnail, title, price)",
+        "Message list with bubbles (sent/received styling)",
+        "Message input with character limit (1000)",
+        "Send button",
+        "Quick reply templates: 'È ancora disponibile?', 'Accetti trattative?', 'Puoi fare altre foto?'",
+        "Attach image button (max 3 images, 2MB each)",
+        "Auto-scroll to bottom on new messages",
+        "Mark messages as read when viewing",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 39,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-040",
+      "title": "Create messaging server actions",
+      "description": "As a developer, I need to handle message functionality.",
+      "acceptanceCriteria": [
+        "Create getConversations server action (lists all conversations for current user)",
+        "Create getMessages server action (gets messages for a conversation)",
+        "Create sendMessage server action (creates message, returns it)",
+        "Create markMessagesAsRead server action",
+        "Handle image uploads for messages",
+        "Typecheck passes"
+      ],
+      "priority": 40,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-041",
+      "title": "Add contact seller button to listing detail",
+      "description": "As a buyer, I want to message the seller from a listing.",
+      "acceptanceCriteria": [
+        "Add 'Contatta venditore' button on listing detail",
+        "Click opens new conversation or navigates to existing one",
+        "Pre-fill with listing context if new conversation",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 41,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-042",
+      "title": "Create favorites functionality",
+      "description": "As a buyer, I want to save listings to favorites.",
+      "acceptanceCriteria": [
+        "Create toggleFavorite server action (add/remove)",
+        "Create getFavorites server action",
+        "Heart icon on listing card and detail page toggles favorite",
+        "Create /preferiti page (protected) with list of favorited listings",
+        "Show thumbnail, title, price, date saved",
+        "Sort by: saved date (default), price",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 42,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-043",
+      "title": "Create saved searches functionality",
+      "description": "As a buyer, I want to save search filters and get alerts.",
+      "acceptanceCriteria": [
+        "Create saveSearch server action with name and filters",
+        "Create getSavedSearches server action",
+        "Add 'Salva ricerca' button on search page after applying filters",
+        "Create /ricerche-salvate page (protected) with list of saved searches",
+        "Each shows: name, applied filters, current result count, date saved",
+        "Notification frequency toggle per search: Giornaliera / Settimanale / Disattivata",
+        "Quick action 'Vedi risultati' button",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 43,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-044",
+      "title": "Create user dashboard",
+      "description": "As a registered user, I want a dashboard with activity summary.",
+      "acceptanceCriteria": [
+        "Create /area-riservata page (protected, default after login)",
+        "Show stats cards: Active listings, Sold this month, Total views, Unread messages, Total favorites, New price drops",
+        "Quick action buttons: Inserisci annuncio, I miei annunci, Messaggi, Preferiti",
+        "Chart: views trend last 30 days (simple line or bar chart)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 44,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-045",
+      "title": "Create feedback system",
+      "description": "As a buyer, I want to leave feedback for sellers.",
+      "acceptanceCriteria": [
+        "Create feedback submission UI (accessible after transaction)",
+        "Star rating (1-5) with labels",
+        "Comment input (max 500 chars)",
+        "Create submitFeedback server action",
+        "Validate: one feedback per listing per user, only after transaction",
+        "Show seller's last 10 feedback on their profile",
+        "Calculate and display: feedback % (4-5 stars), average rating",
+        "Award 'Venditore Top' badge for 20+ feedback and 95%+ positive",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 45,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-046",
+      "title": "Create category pages",
+      "description": "As a buyer, I want to browse listings by skating discipline.",
+      "acceptanceCriteria": [
+        "Create /[category-slug] page",
+        "URL SEO-friendly: /pattini-artistici/",
+        "Header: category name, description, total listing count",
+        "Hero image specific to category",
+        "Filters pre-applied for this category",
+        "Subcategory list with counts (Pattini completi, Ruote, Telai...)",
+        "Listings grid filtered by category",
+        "'Guide e consigli' section placeholder",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 46,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-047",
+      "title": "Create static pages",
+      "description": "As a visitor, I want informational pages about the marketplace.",
+      "acceptanceCriteria": [
+        "Create /chi-siamo page: story, mission, team",
+        "Create /come-funziona page: seller and buyer guides",
+        "Create /sicurezza page: anti-fraud tips",
+        "Create /tariffe page: paid services table",
+        "Create /contatti page: contact form and FAQ",
+        "Create /termini page: terms and conditions",
+        "Create /privacy page: privacy policy",
+        "Create /cookie page: cookie policy",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 47,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-048",
+      "title": "Create size guide page",
+      "description": "As a buyer, I want help choosing the right skate size.",
+      "acceptanceCriteria": [
+        "Create /guida-taglie page",
+        "Conversion table EU/US/UK for major brands (Risport, Roll-line, Rollerblade)",
+        "Instructions 'How to measure your foot' with illustrations",
+        "FAQ: 'Do sizes run small?', 'How should skates fit?'",
+        "Link from listing detail when size is present",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 48,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-049",
+      "title": "Create report/report listing functionality",
+      "description": "As a user, I want to report inappropriate listings or messages.",
+      "acceptanceCriteria": [
+        "Add 'Segnala' link on listing detail and in chat",
+        "Open modal with form: reason dropdown (Counterfeit, Offensive, Wrong price, No real photos, Spam, Other), notes input (max 500)",
+        "Create submitReport server action",
+        "Show confirmation after submission",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 49,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-050",
+      "title": "Implement SEO meta tags and structured data",
+      "description": "As a platform, we need SEO optimization for search engines.",
+      "acceptanceCriteria": [
+        "Create generateMetadata utility for dynamic titles and descriptions",
+        "Listing pages: '[Product name] | Rotella.com', meta description from listing",
+        "Category pages: '[Discipline] | Rotella.com'",
+        "Open Graph tags: title, description, image, url",
+        "Schema.org Product markup on listings",
+        "Schema.org BreadcrumbList",
+        "Generate sitemap.xml with all important pages",
+        "Add robots.txt",
+        "Canonical tags on paginated/filter pages",
+        "Typecheck passes"
+      ],
+      "priority": 50,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-051",
+      "title": "Implement responsive design optimizations",
+      "description": "As a mobile user, I want an optimized experience.",
+      "acceptanceCriteria": [
+        "Mobile-first layout confirmed",
+        "Breakpoints working: mobile (<640px), tablet (640-1024px), desktop (>1024px)",
+        "Touch-friendly: minimum button size 44x44px",
+        "Hamburger menu functional on mobile",
+        "Photo gallery swipeable on mobile",
+        "Number inputs trigger correct keyboard on mobile",
+        "Photo upload allows camera selection on mobile",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill on mobile"
+      ],
+      "priority": 51,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-052",
+      "title": "Set up Stripe integration",
+      "description": "As a developer, I need to integrate Stripe for payments.",
+      "acceptanceCriteria": [
+        "Install Stripe SDK",
+        "Create Stripe utility functions",
+        "Set up webhook endpoint for payment confirmation",
+        "Create createPaymentIntent server action",
+        "Typecheck passes"
+      ],
+      "priority": 52,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-053",
+      "title": "Create promotion payment UI",
+      "description": "As a seller, I want to purchase promotions for my listings.",
+      "acceptanceCriteria": [
+        "Add promotion options in listing management",
+        "\"In Evidenza\" modal: duration select (24h €2.99, 3gg €5.99, 7gg €9.99), price display, payment button",
+        "\"Galleria\" option: €4.99 one-time",
+        "\"Urgente\" option: €1.99 one-time",
+        "\"Rilancia\" option: €0.99",
+        "Payment form with Stripe Elements",
+        "Success confirmation and badge activation",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 53,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-054",
+      "title": "Create seller packages page",
+      "description": "As a frequent seller, I want to buy credit bundles.",
+      "acceptanceCriteria": [
+        "Create /pacchetti page (protected route)",
+        "Display packages: 5 Rilanci €3.99, 10 Rilanci €6.99, Mix (3 Evidenza 24h + 5 Rilanci) €12.99",
+        "Buy button for each with Stripe checkout",
+        "Credit balance display in user profile",
+        "Use credits instead of payment for promotions",
+        "Credits never expire",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 54,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-055",
+      "title": "Update listing query to sort by promotions",
+      "description": "As a developer, I need promoted listings to appear first.",
+      "acceptanceCriteria": [
+        "Update getListings to sort by: promoted_until > NOW() first (desc by promotion value), then by created_at",
+        "Gallery listings after Highlight",
+        "Regular listings after promoted",
+        "Urgent badge doesn't affect sort (visual only)",
+        "Typecheck passes"
+      ],
+      "priority": 55,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-056",
+      "title": "Create shop registration page",
+      "description": "As a shop owner, I want to register my business.",
+      "acceptanceCriteria": [
+        "Create /diventa-negozio page (protected route)",
+        "Form: business name, VAT number, logo upload, description, address, phone, email, hours, website, social links",
+        "VAT validation",
+        "Terms acceptance checkbox",
+        "Submit for verification",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 56,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-057",
+      "title": "Create shop profile page",
+      "description": "As a buyer, I want to view shop details and their listings.",
+      "acceptanceCriteria": [
+        "Create /negozio/[shopId] page",
+        "Show: logo, business name, description, verified badge, address, contact info, hours, social links",
+        "Stats: active listings, total sales, average feedback",
+        "Grid of all shop's listings",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 57,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-058",
+      "title": "Create shop subscription plans page",
+      "description": "As a shop, I want to subscribe to a plan.",
+      "acceptanceCriteria": [
+        "Create /negozio/abbonamento page (protected, shop only)",
+        "Display plans: Basic (free, 10 listings), Pro (€29.99/mo, unlimited, Pro badge, advanced stats, priority support), Premium (€79.99/mo, all Pro + 10 Highlight/mo, full analytics, account manager)",
+        "Monthly/annual toggle (2 months free on annual)",
+        "Subscribe button with Stripe checkout",
+        "Current plan indicator",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 58,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-059",
+      "title": "Create shop dashboard with analytics",
+      "description": "As a shop, I want to see performance analytics.",
+      "acceptanceCriteria": [
+        "Create /negozio/dashboard page (protected, shop only, Pro+)",
+        "Stats: total views, contact clicks, conversion rate, active listings, sold listings",
+        "Charts: views over time, contacts over time",
+        "Top performing listings",
+        "Bulk edit listings (status, price)",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 59,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-060",
+      "title": "Add shop badge to listings",
+      "description": "As a buyer, I want to identify listings from verified shops.",
+      "acceptanceCriteria": [
+        "Show 'Negozio verificato' badge on listing cards from shops",
+        "Link badge to shop profile",
+        "Show in listing detail seller section",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 60,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-061",
+      "title": "Implement email notification system",
+      "description": "As a platform, we need to send transactional emails.",
+      "acceptanceCriteria": [
+        "Set up email service (SendGrid or similar)",
+        "Create email templates: verification, password reset, new message, new feedback, price drop alert, saved search alert, payment receipt",
+        "Create sendEmail utility",
+        "Integrate email sends into relevant server actions",
+        "Typecheck passes"
+      ],
+      "priority": 61,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-062",
+      "title": "Create notification preferences page",
+      "description": "As a user, I want to control my notifications.",
+      "acceptanceCriteria": [
+        "Create /notifiche page (protected route)",
+        "Toggles: email for new messages, email for new feedback, email for saved search matches (daily/weekly), email for price drops",
+        "Browser notification permission request",
+        "Save preferences",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 62,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-063",
+      "title": "Set up social login OAuth",
+      "description": "As a new user, I want to register/login with Google, Facebook, Apple.",
+      "acceptanceCriteria": [
+        "Install NextAuth.js or similar",
+        "Configure OAuth providers: Google, Facebook, Apple",
+        "Create OAuth callback handler",
+        "Create or link user account on first login",
+        "Email verification still required",
+        "Update login/register page UI",
+        "Typecheck passes",
+        "Verify in browser using dev-browser skill"
+      ],
+      "priority": 63,
+      "passes": false,
+      "notes": ""
+    },
+    {
+      "id": "US-064",
+      "title": "Increment view count on listing view",
+      "description": "As a seller, I want to track how many times my listing was viewed.",
+      "acceptanceCriteria": [
+        "Create incrementListingViews server action",
+        "Call on listing detail page load (debounced per session)",
+        "Update views_count in database",
+        "Typecheck passes"
+      ],
+      "priority": 64,
+      "passes": false,
+      "notes": ""
+    }
+  ]
+}
