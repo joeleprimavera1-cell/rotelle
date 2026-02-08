@@ -1,0 +1,322 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  SHOP
+  ADMIN
+}
+
+enum VerificationStatus {
+  PENDING
+  VERIFIED
+  FAILED
+}
+
+enum Discipline {
+  ARTISTICO
+  CORSA
+  HOCKEY
+  DERBY
+  SKATEBOARD
+  FREESTYLE
+  AGGRESSIVE
+  FITNESS
+  GHIACCIO
+}
+
+enum Condition {
+  NEW_WITH_TAG
+  LIKE_NEW
+  GOOD
+  ACCEPTABLE
+}
+
+enum ListingStatus {
+  DRAFT
+  ACTIVE
+  SOLD
+  ARCHIVED
+  IN_MODERATION
+  REJECTED
+}
+
+enum SkillLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+  PROFESSIONAL
+}
+
+enum PromotionType {
+  FEATURED
+  GALLERY
+  URGENT
+}
+
+enum MessageStatus {
+  SENT
+  READ
+}
+
+model User {
+  id                String              @id @default(cuid())
+  email             String              @unique
+  emailVerified     Boolean             @default(false)
+  emailVerifiedAt   DateTime?
+  password          String?
+  name              String
+  avatar            String?
+  bio               String?
+  phone             String?
+  phoneVerified     Boolean             @default(false)
+  phoneVerifiedAt   DateTime?
+  region            String?
+  province          String?
+  city              String?
+  role              UserRole            @default(USER)
+
+  // Shop fields
+  businessName      String?
+  vatNumber         String?             @unique
+  vatVerified       Boolean             @default(false)
+  logo              String?
+  address           String?
+  website           String?
+  instagram         String?
+  facebook          String?
+  tiktok            String?
+  subscriptionPlan  String?             @default("BASIC")
+  subscriptionUntil DateTime?
+
+  // Stats
+  listingsSold      Int                 @default(0)
+  positiveReviews   Int                 @default(0)
+  totalReviews      Int                 @default(0)
+
+  // Relations
+  listings          Listing[]
+  reviews           Review[]            @relation("ReceivedReviews")
+  givenReviews      Review[]            @relation("GivenReviews")
+  messages          Message[]
+  conversations     Conversation[]      @relation("ConversationParticipants")
+  favorites         Favorite[]
+  savedSearches     SavedSearch[]
+  promotionCredits  PromotionCredit[]
+
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  @@index([email])
+  @@index([role])
+}
+
+model Listing {
+  id                String              @id @default(cuid())
+  title             String
+  description       String
+  slug              String              @unique
+
+  discipline        Discipline
+  subcategory       String
+  condition         Condition
+
+  price             Float?
+  isNegotiable      Boolean             @default(false)
+  isFree            Boolean             @default(false)
+
+  // Location
+  region            String
+  province          String
+  city              String
+  lat               Float?
+  lng               Float?
+
+  // Optional fields
+  size              String?
+  brand             String?
+  skillLevel        SkillLevel?
+  yearPurchased     Int?
+  kmTraveled        Int?
+  youtubeUrl        String?
+
+  // Shipping
+  shippingAvailable Boolean             @default(false)
+
+  // Media
+  images            String[]
+
+  // Status
+  status            ListingStatus       @default(DRAFT)
+  rejectionReason   String?
+
+  // Stats
+  views             Int                 @default(0)
+
+  // Promotion
+  isFeatured        Boolean             @default(false)
+  featuredUntil     DateTime?
+  isGallery         Boolean             @default(false)
+  isUrgent          Boolean             @default(false)
+  urgentUntil       DateTime?
+  boostScore        Int                 @default(0)
+
+  // Relations
+  userId            String
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  promotions        Promotion[]
+  reports           Report[]
+  favorites         Favorite[]
+
+  publishedAt       DateTime?
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([discipline])
+  @@index([createdAt])
+  @@index([slug])
+}
+
+model Review {
+  id                String              @id @default(cuid())
+  rating            Int
+  comment           String?
+
+  reviewerId        String
+  reviewer          User                @relation("GivenReviews", fields: [reviewerId], references: [id], onDelete: Cascade)
+
+  reviewedUserId    String
+  reviewedUser      User                @relation("ReceivedReviews", fields: [reviewedUserId], references: [id], onDelete: Cascade)
+
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  @@index([reviewedUserId])
+  @@index([reviewerId])
+}
+
+model Conversation {
+  id                String              @id @default(cuid())
+  listingId         String?
+
+  participants      User[]              @relation("ConversationParticipants")
+  messages          Message[]
+
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+}
+
+model Message {
+  id                String              @id @default(cuid())
+  content           String
+  images            String[]
+  status            MessageStatus       @default(SENT)
+
+  conversationId    String
+  conversation      Conversation        @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  senderId          String
+  sender            User                @relation(fields: [senderId], references: [id], onDelete: Cascade)
+
+  createdAt         DateTime            @default(now())
+
+  @@index([conversationId])
+  @@index([senderId])
+}
+
+model Favorite {
+  id                String              @id @default(cuid())
+
+  userId            String
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  listingId         String
+  listing           Listing             @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  createdAt         DateTime            @default(now())
+
+  @@unique([userId, listingId])
+  @@index([userId])
+  @@index([listingId])
+}
+
+model SavedSearch {
+  id                String              @id @default(cuid())
+  name              String
+  query             String?
+  filters           Json
+  notificationFreq  String              @default("DISABLED")
+
+  userId            String
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  @@index([userId])
+}
+
+model Promotion {
+  id                String              @id @default(cuid())
+  type              PromotionType
+  durationDays      Int?
+  price             Float
+
+  listingId         String
+  listing           Listing             @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  startsAt          DateTime            @default(now())
+  endsAt            DateTime?
+
+  createdAt         DateTime            @default(now())
+
+  @@index([listingId])
+}
+
+model PromotionCredit {
+  id                String              @id @default(cuid())
+  type              String
+  amount            Int
+  used              Int                 @default(0)
+
+  userId            String
+  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt         DateTime            @default(now())
+
+  @@index([userId])
+}
+
+model Report {
+  id                String              @id @default(cuid())
+  reason            String
+  notes             String?
+  status            String              @default("PENDING")
+
+  listingId         String?
+  listing           Listing?            @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  reportedBy        String
+
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  @@index([listingId])
+  @@index([status])
+}
+
+model VerificationToken {
+  identifier        String
+  token             String              @unique
+  expires           DateTime
+
+  @@unique([identifier, token])
+  @@index([token])
+}
