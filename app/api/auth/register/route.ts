@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server"
-import { hash } from "bcryptjs"
 import { prisma } from "@/lib/prisma"
 import { registerSchema } from "@/lib/validations/auth"
 import { sendVerificationEmail } from "@/lib/email"
+import bcrypt from "bcryptjs"
 
 export async function POST(req: Request) {
   try {
@@ -21,14 +21,18 @@ export async function POST(req: Request) {
       )
     }
 
-    const hashedPassword = await hash(validatedData.password, 12)
+
+    const hashedPassword = await bcrypt.hash(validatedData.password, 10)
+
+    // Generate username from email
+    const username = validatedData.email.split('@')[0] + '_' + Math.random().toString(36).substring(2, 6);
 
     const user = await prisma.user.create({
       data: {
         email: validatedData.email,
-        password: hashedPassword,
         name: validatedData.name,
-        emailVerified: false,
+        username: username,
+        passwordHash: hashedPassword,
       },
     })
 
