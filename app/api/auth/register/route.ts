@@ -36,15 +36,21 @@ export async function POST(req: Request) {
       },
     })
 
-    const verificationToken = await prisma.verificationToken.create({
-      data: {
-        identifier: user.email,
-        token: crypto.randomUUID(),
-        expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
-      },
-    })
+    // Try to send verification email, but don't block registration if it fails
+    try {
+      const verificationToken = await prisma.verificationToken.create({
+        data: {
+          identifier: user.email,
+          token: crypto.randomUUID(),
+          expires: new Date(Date.now() + 24 * 60 * 60 * 1000),
+        },
+      })
 
-    await sendVerificationEmail(user.email, user.name, verificationToken.token)
+      await sendVerificationEmail(user.email, user.name, verificationToken.token)
+    } catch (emailError) {
+      console.error("Email sending failed (non-blocking):", emailError)
+      // Continue anyway - email verification is optional for development
+    }
 
     return NextResponse.json(
       {

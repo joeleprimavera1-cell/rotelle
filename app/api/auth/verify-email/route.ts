@@ -34,8 +34,7 @@ export async function GET(req: Request) {
     await prisma.user.update({
       where: { email: verificationToken.identifier },
       data: {
-        emailVerified: true,
-        emailVerifiedAt: new Date(),
+        emailVerified: new Date(),
       },
     })
 

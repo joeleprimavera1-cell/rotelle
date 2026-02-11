@@ -6,317 +6,302 @@ datasource db {
   provider = "postgresql"
 }
 
-enum UserRole {
-  USER
-  SHOP
-  ADMIN
-}
-
-enum VerificationStatus {
-  PENDING
-  VERIFIED
-  FAILED
-}
-
-enum Discipline {
-  ARTISTICO
-  CORSA
-  HOCKEY
-  DERBY
-  SKATEBOARD
-  FREESTYLE
-  AGGRESSIVE
-  FITNESS
-  GHIACCIO
-}
-
-enum Condition {
-  NEW_WITH_TAG
-  LIKE_NEW
-  GOOD
-  ACCEPTABLE
-}
-
-enum ListingStatus {
-  DRAFT
-  ACTIVE
-  SOLD
-  ARCHIVED
-  IN_MODERATION
-  REJECTED
-}
-
-enum SkillLevel {
-  BEGINNER
-  INTERMEDIATE
-  ADVANCED
-  PROFESSIONAL
-}
-
-enum PromotionType {
-  FEATURED
-  GALLERY
-  URGENT
-}
-
-enum MessageStatus {
-  SENT
-  READ
-}
-
 model User {
-  id                String              @id @default(cuid())
-  email             String              @unique
-  emailVerified     Boolean             @default(false)
-  emailVerifiedAt   DateTime?
-  password          String?
-  name              String
-  avatar            String?
-  bio               String?
-  phone             String?
-  phoneVerified     Boolean             @default(false)
-  phoneVerifiedAt   DateTime?
-  region            String?
-  province          String?
-  city              String?
-  role              UserRole            @default(USER)
-
-  // Shop fields
-  businessName      String?
-  vatNumber         String?             @unique
-  vatVerified       Boolean             @default(false)
-  logo              String?
-  address           String?
-  website           String?
-  instagram         String?
-  facebook          String?
-  tiktok            String?
-  subscriptionPlan  String?             @default("BASIC")
-  subscriptionUntil DateTime?
-
-  // Stats
-  listingsSold      Int                 @default(0)
-  positiveReviews   Int                 @default(0)
-  totalReviews      Int                 @default(0)
-
-  // Relations
-  listings          Listing[]
-  reviews           Review[]            @relation("ReceivedReviews")
-  givenReviews      Review[]            @relation("GivenReviews")
-  messages          Message[]
-  conversations     Conversation[]      @relation("ConversationParticipants")
-  favorites         Favorite[]
-  savedSearches     SavedSearch[]
-  promotionCredits  PromotionCredit[]
-
-  createdAt         DateTime            @default(now())
-  updatedAt         DateTime            @updatedAt
-
-  @@index([email])
-  @@index([role])
-}
-
-model Listing {
-  id                String              @id @default(cuid())
-  title             String
-  description       String
-  slug              String              @unique
-
-  discipline        Discipline
-  subcategory       String
-  condition         Condition
-
-  price             Float?
-  isNegotiable      Boolean             @default(false)
-  isFree            Boolean             @default(false)
-
-  // Location
-  region            String
-  province          String
-  city              String
-  lat               Float?
-  lng               Float?
-
-  // Optional fields
-  size              String?
-  brand             String?
-  skillLevel        SkillLevel?
-  yearPurchased     Int?
-  kmTraveled        Int?
-  youtubeUrl        String?
-
-  // Shipping
-  shippingAvailable Boolean             @default(false)
-
-  // Media
-  images            String[]
-
-  // Status
-  status            ListingStatus       @default(DRAFT)
-  rejectionReason   String?
-
-  // Stats
-  views             Int                 @default(0)
-
-  // Promotion
-  isFeatured        Boolean             @default(false)
-  featuredUntil     DateTime?
-  isGallery         Boolean             @default(false)
-  isUrgent          Boolean             @default(false)
-  urgentUntil       DateTime?
-  boostScore        Int                 @default(0)
-
-  // Relations
-  userId            String
-  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
-  promotions        Promotion[]
-  reports           Report[]
-  favorites         Favorite[]
-
-  publishedAt       DateTime?
-  createdAt         DateTime            @default(now())
-  updatedAt         DateTime            @updatedAt
-
-  @@index([userId])
-  @@index([status])
-  @@index([discipline])
-  @@index([createdAt])
-  @@index([slug])
+  id                               String                    @id @default(cuid())
+  email                            String                    @unique
+  emailVerified                    DateTime?
+  passwordHash                     String?
+  name                             String
+  username                         String                    @unique
+  avatar                           String?
+  bio                              String?
+  location                         String?
+  phoneVerified                    Boolean                   @default(false)
+  isTopSeller                      Boolean                   @default(false)
+  authProvider                     AuthProvider              @default(email)
+  createdAt                        DateTime                  @default(now())
+  updatedAt                        DateTime                  @updatedAt
+  productsCount                    Int                       @default(0)
+  soldCount                        Int                       @default(0)
+  ratingAvg                        Float                     @default(0)
+  reviewCount                      Int                       @default(0)
+  role                             UserRole?                 @default(user)
+  accounts                         Account[]
+  ConversationParticipant          ConversationParticipant[]
+  favorites                        Favorite[]
+  Message_Message_receiverIdToUser Message[]                 @relation("Message_receiverIdToUser")
+  messages                         Message[]
+  Notification                     Notification[]
+  Product                          Product[]
+  Report                           Report[]
+  Review_Review_fromUserIdToUser   Review[]                  @relation("Review_fromUserIdToUser")
+  Review_Review_toUserIdToUser     Review[]                  @relation("Review_toUserIdToUser")
+  savedSearches                    SavedSearch[]
+  sessions                         Session[]
 }
 
 model Review {
-  id                String              @id @default(cuid())
-  rating            Int
-  comment           String?
+  id                           String   @id @default(cuid())
+  rating                       Int
+  comment                      String
+  fromUserId                   String
+  toUserId                     String
+  productId                    String
+  createdAt                    DateTime @default(now())
+  User_Review_fromUserIdToUser User     @relation("Review_fromUserIdToUser", fields: [fromUserId], references: [id])
+  Product                      Product  @relation(fields: [productId], references: [id])
+  User_Review_toUserIdToUser   User     @relation("Review_toUserIdToUser", fields: [toUserId], references: [id])
 
-  reviewerId        String
-  reviewer          User                @relation("GivenReviews", fields: [reviewerId], references: [id], onDelete: Cascade)
-
-  reviewedUserId    String
-  reviewedUser      User                @relation("ReceivedReviews", fields: [reviewedUserId], references: [id], onDelete: Cascade)
-
-  createdAt         DateTime            @default(now())
-  updatedAt         DateTime            @updatedAt
-
-  @@index([reviewedUserId])
-  @@index([reviewerId])
+  @@unique([fromUserId, toUserId, productId])
+  @@index([toUserId])
 }
 
 model Conversation {
-  id                String              @id @default(cuid())
-  listingId         String?
+  id                      String                    @id @default(cuid())
+  productId               String
+  lastMessage             String?
+  unreadCount             Int                       @default(0)
+  createdAt               DateTime                  @default(now())
+  updatedAt               DateTime                  @updatedAt
+  Product                 Product                   @relation(fields: [productId], references: [id])
+  ConversationParticipant ConversationParticipant[]
+  messages                Message[]
 
-  participants      User[]              @relation("ConversationParticipants")
-  messages          Message[]
-
-  createdAt         DateTime            @default(now())
-  updatedAt         DateTime            @updatedAt
+  @@index([productId])
 }
 
 model Message {
-  id                String              @id @default(cuid())
-  content           String
-  images            String[]
-  status            MessageStatus       @default(SENT)
-
-  conversationId    String
-  conversation      Conversation        @relation(fields: [conversationId], references: [id], onDelete: Cascade)
-
-  senderId          String
-  sender            User                @relation(fields: [senderId], references: [id], onDelete: Cascade)
-
-  createdAt         DateTime            @default(now())
+  id                            String         @id @default(cuid())
+  text                          String
+  senderId                      String
+  receiverId                    String
+  conversationId                String
+  read                          Boolean        @default(false)
+  createdAt                     DateTime       @default(now())
+  conversation                  Conversation   @relation(fields: [conversationId], references: [id])
+  User_Message_receiverIdToUser User           @relation("Message_receiverIdToUser", fields: [receiverId], references: [id])
+  sender                        User           @relation(fields: [senderId], references: [id])
+  MessageImage                  MessageImage[]
 
   @@index([conversationId])
   @@index([senderId])
+  @@index([receiverId])
 }
 
 model Favorite {
-  id                String              @id @default(cuid())
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  userId            String
-  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  listingId         String
-  listing           Listing             @relation(fields: [listingId], references: [id], onDelete: Cascade)
-
-  createdAt         DateTime            @default(now())
-
-  @@unique([userId, listingId])
+  @@unique([userId, productId])
   @@index([userId])
-  @@index([listingId])
 }
 
 model SavedSearch {
-  id                String              @id @default(cuid())
-  name              String
-  query             String?
-  filters           Json
-  notificationFreq  String              @default("DISABLED")
-
-  userId            String
-  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  createdAt         DateTime            @default(now())
-  updatedAt         DateTime            @updatedAt
-
-  @@index([userId])
-}
-
-model Promotion {
-  id                String              @id @default(cuid())
-  type              PromotionType
-  durationDays      Int?
-  price             Float
-
-  listingId         String
-  listing           Listing             @relation(fields: [listingId], references: [id], onDelete: Cascade)
-
-  startsAt          DateTime            @default(now())
-  endsAt            DateTime?
-
-  createdAt         DateTime            @default(now())
-
-  @@index([listingId])
-}
-
-model PromotionCredit {
-  id                String              @id @default(cuid())
-  type              String
-  amount            Int
-  used              Int                 @default(0)
-
-  userId            String
-  user              User                @relation(fields: [userId], references: [id], onDelete: Cascade)
-
-  createdAt         DateTime            @default(now())
+  id                    String                @id @default(cuid())
+  name                  String
+  filters               Json
+  userId                String
+  notificationFrequency NotificationFrequency @default(mai)
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+  user                  User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
 }
 
 model Report {
-  id                String              @id @default(cuid())
-  reason            String
-  notes             String?
-  status            String              @default("PENDING")
+  id             String       @id @default(cuid())
+  reason         String
+  notes          String?
+  status         ReportStatus @default(pendente)
+  reporterUserId String
+  productId      String?
+  userId         String?
+  createdAt      DateTime     @default(now())
+  product        Product?     @relation(fields: [productId], references: [id])
+  User           User         @relation(fields: [reporterUserId], references: [id])
 
-  listingId         String?
-  listing           Listing?            @relation(fields: [listingId], references: [id], onDelete: Cascade)
-
-  reportedBy        String
-
-  createdAt         DateTime            @default(now())
-  updatedAt         DateTime            @updatedAt
-
-  @@index([listingId])
   @@index([status])
 }
 
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
 model VerificationToken {
-  identifier        String
-  token             String              @unique
-  expires           DateTime
+  identifier String
+  token      String   @unique
+  expires    DateTime
 
   @@unique([identifier, token])
-  @@index([token])
+}
+
+model ConversationParticipant {
+  id             String       @id
+  conversationId String
+  userId         String
+  lastReadAt     DateTime     @default(now())
+  createdAt      DateTime     @default(now())
+  Conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  User           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([conversationId, userId])
+}
+
+model MessageImage {
+  id        String   @id
+  url       String
+  messageId String
+  createdAt DateTime @default(now())
+  Message   Message  @relation(fields: [messageId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String           @id
+  type      NotificationType
+  title     String
+  message   String
+  link      String?
+  read      Boolean          @default(false)
+  userId    String
+  createdAt DateTime         @default(now())
+  User      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([read])
+  @@index([userId])
+}
+
+model Product {
+  id                String           @id
+  title             String
+  description       String
+  price             Float
+  condition         ProductCondition
+  category          String
+  subcategory       String?
+  brand             String?
+  size              String?
+  level             SkillLevel?
+  yearPurchased     Int?
+  kmDriven          Int?
+  youtubeUrl        String?
+  location          String
+  status            ProductStatus    @default(attivo)
+  views             Int              @default(0)
+  shippingAvailable Boolean          @default(false)
+  negotiable        Boolean          @default(false)
+  isGift            Boolean          @default(false)
+  isPromoted        Boolean          @default(false)
+  promotionType     PromotionType?
+  promotionExpires  DateTime?
+  userId            String
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime
+  Conversation      Conversation[]
+  favorites         Favorite[]
+  User              User             @relation(fields: [userId], references: [id])
+  ProductImage      ProductImage[]
+  reports           Report[]
+  Review            Review[]
+
+  @@index([category])
+  @@index([price])
+  @@index([status])
+  @@index([userId])
+}
+
+model ProductImage {
+  id        String   @id
+  url       String
+  order     Int      @default(0)
+  productId String
+  createdAt DateTime @default(now())
+  Product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+enum UserRole {
+  user
+  admin
+}
+
+enum SkillLevel {
+  Principiante
+  Intermedio
+  Avanzato
+  Professionista
+}
+
+enum PromotionType {
+  evidenza
+  galleria
+  urgente
+}
+
+enum AuthProvider {
+  email
+  google
+  facebook
+  apple
+}
+
+enum NotificationFrequency {
+  immediata
+  giornaliera
+  settimanale
+  mai
+}
+
+enum NotificationType {
+  messaggio
+  preferito_prezzo
+  recensione
+  annuncio_venduto
+  ricerca_salvata
+  sistema
+}
+
+enum ProductCondition {
+  Nuovo
+  ComeNuovo
+  OttimoStato
+  Usato
+}
+
+enum ProductStatus {
+  attivo
+  venduto
+  archiviato
+}
+
+enum ReportStatus {
+  pendente
+  in_revisione
+  risolta
+  rifiutata
 }

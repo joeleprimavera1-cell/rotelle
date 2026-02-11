@@ -64,7 +64,7 @@ export default function RegisterPage() {
               Ti abbiamo inviato un'email di verifica. Controlla la tua casella di posta e clicca sul link per attivare il tuo account.
             </p>
             <div className="mt-4">
-              <Link href="/" className="text-blue-600 hover:text-blue-500">
+              <Link href="/" className="text-primary hover:text-primary/90">
                 Torna alla home
               </Link>
             </div>
@@ -83,7 +83,7 @@ export default function RegisterPage() {
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600">
             Oppure{" "}
-            <Link href="/auth/login" className="font-medium text-blue-600 hover:text-blue-500">
+            <Link href="/auth/login" className="font-medium text-primary hover:text-primary/90">
               accedi se hai già un account
             </Link>
           </p>
@@ -169,11 +169,11 @@ export default function RegisterPage() {
 
           <p className="text-xs text-center text-gray-600">
             Registrandoti, accetti i nostri{" "}
-            <Link href="/termini" className="text-blue-600 hover:text-blue-500">
+            <Link href="/termini" className="text-primary hover:text-primary/90">
               Termini e Condizioni
             </Link>{" "}
             e la nostra{" "}
-            <Link href="/privacy" className="text-blue-600 hover:text-blue-500">
+            <Link href="/privacy" className="text-primary hover:text-primary/90">
               Privacy Policy
             </Link>
           </p>

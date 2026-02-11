@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Remove-Item -Force \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\App.tsx\", \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\index.tsx\", \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\index.html\", \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\metadata.json\", \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\vite.config.ts\", \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\constants.ts\", \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\types.ts\" -ErrorAction SilentlyContinue)",
+      "Bash(Remove-Item -Force -Recurse \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\pages\" -ErrorAction SilentlyContinue)",
+      "Bash(npx tsc:*)",
+      "Bash(npx prisma migrate dev:*)",
+      "WebFetch(domain:bogmoumdjispkylnzkas.supabase.co)",
+      "Bash(npx prisma db push:*)",
+      "Bash(nslookup:*)",
+      "Bash(powershell -Command \"Resolve-DnsName db.bogmoumdjispkylnzkas.supabase.co 2>&1\")",
+      "Bash(powershell -Command:*)",
+      "Bash(node -e \"const { Client } = require\\(''pg''\\); const c = new Client\\({connectionString: ''postgresql://postgres.bogmoumdjispkylnzkas:rotellaPassw0rd!@aws-0-eu-central-1.pooler.supabase.com:6543/postgres''}\\); c.connect\\(\\).then\\(\\(\\) => { console.log\\(''Connected!''\\); c.end\\(\\); }\\).catch\\(e => { console.error\\(''Error:'', e.message\\); }\\);\")",
+      "Bash(npx prisma generate:*)",
+      "Bash(node -e:*)",
+      "Bash(node:*)",
+      "Bash(npm install:*)",
+      "Bash(npx prisma migrate diff:*)",
+      "Bash(del \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\test-db.js\" \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\test-regions.js\" \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\test-regions-auth.js\" \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\test-supabase-api.js\" \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\test-supabase-db.js\" \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\test-supabase-status.js\" \"C:\\\\Users\\\\joele\\\\Desktop\\\\rotella.comv1\\\\test-pooler-formats.js\")",
+      "Bash(npx next build)",
+      "Bash(npm uninstall:*)",
+      "Bash(set PRISMA_CLI_BINARY_TARGETS=native)",
+      "Bash(npm run dev:*)",
+      "Bash(timeout:*)",
+      "Bash(exit:*)",
+      "Bash(taskkill:*)",
+      "Bash(if exist \".next\\\\dev\\\\lock\" del /F \".next\\\\dev\\\\lock\")",
+      "Bash(export DATABASE_URL=\"postgresql://postgres:rotellaPassw0rd%21@db.bogmoumdjispkylnzkas.supabase.co:5432/postgres\")",
+      "Bash(npx prisma migrate:*)",
+      "Bash(npx prisma:*)",
+      "Bash(npm run build:*)",
+      "Bash(find:*)",
+      "Bash(ls:*)",
+      "Bash(ping:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(grep:*)"
+    ]
+  }
+}

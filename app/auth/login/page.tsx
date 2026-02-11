@@ -57,7 +57,7 @@ export default function LoginPage() {
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600">
             Oppure{" "}
-            <Link href="/auth/register" className="font-medium text-blue-600 hover:text-blue-500">
+            <Link href="/auth/register" className="font-medium text-primary hover:text-primary/90">
               registrati per creare un account
             </Link>
           </p>
@@ -96,7 +96,7 @@ export default function LoginPage() {
 
           <div className="flex items-center justify-between">
             <div className="text-sm">
-              <Link href="/auth/reset-password" className="font-medium text-blue-600 hover:text-blue-500">
+              <Link href="/auth/reset-password" className="font-medium text-primary hover:text-primary/90">
                 Password dimenticata?
               </Link>
             </div>
